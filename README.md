@@ -30,7 +30,10 @@ npm pack --json --dry-run --ignore-scripts
 ```
 
 The published package keeps a Node.js `>=24` runtime floor. The `tsdown`
-development build tool requires Node.js 24.11 or newer.
+development build tool requires Node.js 24.11 or newer. Builds use its native
+Rolldown bindings; the optional `@rolldown/binding-wasm32-wasi` fallback is not
+supported, because forced WASI builds on Windows fail drive-letter config and
+entry resolution.
 
 `npm run cognitive-typescript-check` runs the repository through the published
 `@barney-media/cognitive-typescript` gate for the sources under `src/`.
